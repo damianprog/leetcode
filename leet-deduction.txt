@@ -7161,6 +7161,35 @@ a co gdyby poosortować nie po pierwszej liczbie krotki tylko po drugiej?
 [[1,6],[6,7],[4,8],[16,18]]
 
 
+chodzi o znajdowanie wspólnych punktów przedziałów
+jeżeli 3 przedziały mają wspólny punkt czyli znajduje się w nich ta sama liczba
+to jedną strzałą załatwiamy 3 przedziały
+
+
+
+[[1,6],[4,8],[6,7],[16,18],[17,20]]
+
+
+jeśli kolejny przedział nie ma overlapu z poprzednim
+
+
+[[1,6],[4,8],[9,10],[16,18]]
+
+
+
+[[1,6],[4,8],[6,7],[16,18],[17,20]]
+
+
+[
+  [ 0,9 ],[ 0,6 ],[ 2,9 ],[ 2,8 ],[ 3,9 ],[ 3,8 ],[ 3,9 ],[ 6,8 ],[ 7,12 ],[ 9,10 ]
+]
+
+
+jak strzelimy w 9 to [0,6] nie zostanie trafiony
+
+
+
+
 
 
 
