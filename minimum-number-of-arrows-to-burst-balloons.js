@@ -11,13 +11,19 @@ const findMinArrowShots = function (points) {
   for (let i = 1; i < points.length; i++) {
     if (currentInterval[1] < points[i][0]) {
       arrows++;
+    }
+
+    if (
+      currentInterval[1] < points[i][0] ||
+      currentInterval[1] > points[i][1]
+    ) {
       currentInterval = points[i];
     }
   }
 
   arrows++;
 
-  return points;
+  return arrows;
 };
 
 // const balloons = [
