@@ -7241,6 +7241,79 @@ napotykamy [ 3,7 ] 3 jest poza dotychczasowym zakresem
 
 
 
+Min Stack
+
+
+Można wykorzystać więcej niż jedną strukture danych 
+
+
+można mieć jedną zmienną w której przechowywana 
+była by najmniejsza dotychczasowa liczba
+
+tylko że jeśli ta najmniejsza liczba była by usuwana to trzeba by było znaleźć najmniejszą wśród obecnych
+
+nigdzie nie jest powiedziane że elementy stosu muszą być unikalne zatem mogą sie powtarzać
+
+usunąć można tylko ten element który jest na szczycie stosu
+
+jeśli ten najmniejszy element będzie na szczycie stosu i zostanie usunięty 
+to trzeba na miejsce tego najmniejszego elementu wstawić kolejny najmniejszy jaki jest w stosie
+
+[-2,0,-3]
+
+O(1) time complexity oznacza że w metodach nie możemy sie iterowac po wszystkich elementach bo wtedy było by to O(n) a nie O(1)
+
+po dodaniu -3 do stosu this.min = -3
+
+teraz robimy pop() i w miejsce this.min powinno wpaść -2
+
+ale jak znaleźć tą najmniejszą liczbe jaka jest w stosie bez przemierzania tego stosu w poszukiwaniu tej majmniejszej?
+
+trzeba by było mieć strukture danych w której przechowywane były by elementy w kolejności rosnącej 
+
+ale jak usunąć z tej struktury danych element w O(1) time?
+
+a może mapa element => index w stosie?
+
+usuwany zawsze jest ten element ze szczytu stosu
+ale kolejny najmnijeszy może być gdziekolwiek w tym stosie
+
+[-2,0,-3]
+
+a może stos dla min elementów w którym elementami były by indeksy każdego elementu który byłby min w danym momencie?
+
+[-2,0,-3]
+
+czemu indeksy a nie elementy?
+
+dodajemy -2
+
+this.stack = [-2]
+this.min = -2
+this.minIndexesStack = [0]
+
+dodajemy 0
+
+this.stack = [-2,0]
+
+dodajemy -3
+
+this.stack = [-2,0,-3]
+this.min = -3
+this.minIndexesStack = [0,2]
+
+robimy pop
+
+this.stack = [-2,0]
+this.min = -3
+this.minIndexesStack = [0,2]
+
+
+
+
+
+
+
 
 
 
