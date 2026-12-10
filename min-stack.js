@@ -1,6 +1,5 @@
-var MinStack = function () {
+const MinStack = function () {
   this.stack = [];
-  this.min = Infinity;
   this.minStack = [];
 };
 
@@ -11,8 +10,10 @@ var MinStack = function () {
 MinStack.prototype.push = function (value) {
   this.stack.push(value);
 
-  if (value <= this.min) {
-    this.min = value;
+  if (
+    this.minStack.length === 0 ||
+    value <= this.minStack[this.minStack.length - 1]
+  ) {
     this.minStack.push(value);
   }
 };
@@ -23,13 +24,8 @@ MinStack.prototype.push = function (value) {
 MinStack.prototype.pop = function () {
   const topRemoved = this.stack.pop();
 
-  if (topRemoved === this.min) {
+  if (topRemoved === this.minStack[this.minStack.length - 1]) {
     this.minStack.pop();
-    this.min = this.minStack[this.minStack.length - 1];
-  }
-
-  if (this.minStack.length === 0) {
-    this.min = Infinity;
   }
 };
 
@@ -44,7 +40,7 @@ MinStack.prototype.top = function () {
  * @return {number}
  */
 MinStack.prototype.getMin = function () {
-  return this.min;
+  return this.minStack[this.minStack.length - 1];
 };
 
 /**

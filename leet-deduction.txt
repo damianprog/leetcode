@@ -7305,12 +7305,12 @@ this.minIndexesStack = [0,2]
 robimy pop
 
 this.stack = [-2,0]
-this.min = -3
-this.minIndexesStack = [0,2]
+this.min = -2
+this.minIndexesStack = [0]
 
 
-
-
+Skończone na:
+Refaktoryzacja i debugging
 
 
 
