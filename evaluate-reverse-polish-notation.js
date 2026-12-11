@@ -10,7 +10,7 @@ const evalRPN = function (tokens) {
     if (operators.has(tokens[i])) {
       const firstNumber = stack.pop();
       const secondNumber = stack.pop();
-      const newNumber = eval(`${firstNumber} ${tokens[i]} ${secondNumber}`);
+      const newNumber = eval(`${secondNumber} ${tokens[i]} ${firstNumber}`);
 
       stack.push(Math.trunc(newNumber));
     } else {
@@ -21,6 +21,6 @@ const evalRPN = function (tokens) {
   return stack[stack.length - 1];
 };
 
-const tokens = ["2", "1", "+", "3", "*"];
+const tokens = ["4", "13", "5", "/", "+"];
 
 console.log(evalRPN(tokens));
