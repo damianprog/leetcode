@@ -7322,6 +7322,63 @@ Refaktoryzacja i debugging
 
 
 
+Basic Calculator
+
+2 + 2 * 2 = 6
+
+2 * 2 + 2 = 6
+
+(2 + 2) * 2 = 8
+
+
+constraints mówią że mnożenia nie będzie 
+jedynie takie operatory '+', '-', '(', ')', and ' '
+
+
+(1+(4+5+2)-3)+(6+8) = 23
+
+
+może iteracja po tokenach i kiedy następuje zamknięcie nawiasu
+
+
+1+4+5+2-3+6+8 = 23
+
+1+4+5+(2-3)+6+8 = 23
+
+
+interesują nas liczby oraz operatory + i -
+
+nawiasy i spacje możemy ignorować (?)
+
+
+"115"
+
+
+kiedy tokenem jest cyfra to doklejamy tę cyfrę do obecnie tworzonego stringa który pozniej zostanie przekształcony na Number
+
+
+115 + 1
+
+
+temp = "1" + "1" + "5" = "115" 
+
+spotykamy spacje/nawiasy/+/- i robimy Number(temp)
+
+i dodajemy ten number do result?
+
+-(3 + 4) = -7
+
+-3 + 4 = 1
+
+jeżeli - jest przed nawiasem to wyrażenie w nawiasie mnożymy razy -1
+
+-(34 + 4 - (3 + 4)) + 1 = 1
+
+
+
+
+
+
 
 
 
