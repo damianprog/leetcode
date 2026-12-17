@@ -7390,6 +7390,39 @@ dodać bądź odjąć od result
 
 
 
+1-2+3 = 2
+
+1-(2+3) = -4
+
+
+" 2-1 + 2 "
+
+
+kiedy mamy dwie liczby to możemy zrobić z nimi jakiś rachunek
+
+może jeśli result jest === 0 to kiedy zrobimy jakąś liczbe to 
+
+
+może przechowywać result i kiedy skleimy liczbe to updatujemy result
+
+
+"-1 + 1"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
