@@ -7409,9 +7409,13 @@ może przechowywać result i kiedy skleimy liczbe to updatujemy result
 "-1 + 1"
 
 
+"1-(2+3)"
+
+w którymś momencie gubimy "-" ze stosu operatorów
+i na koniec zamiast 1 - 5 robimy 1 + 5 bo operator jest undefined
 
 
-
+-(-3)
 
 
 

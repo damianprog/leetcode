@@ -11,7 +11,7 @@ const calculate = function (s) {
   const numbersStack = [];
 
   for (let i = 0; i < s.length; i++) {
-    if (s[i] >= "0" && s[i] < "9") {
+    if (s[i] >= "0" && s[i] <= "9") {
       temp += s[i];
     } else {
       if (temp !== "") {
@@ -28,6 +28,9 @@ const calculate = function (s) {
       if (s[i] === "+") {
         operatorsStack.push("+");
       } else if (s[i] === "-") {
+        if (operatorsStack[operatorsStack.length - 1] === null) {
+          operatorsStack.pop();
+        }
         operatorsStack.push("-");
       } else if (s[i] === " ") {
       } else if (s[i] === "(") {
@@ -35,8 +38,8 @@ const calculate = function (s) {
         result = 0;
         operatorsStack.push(null);
       } else if (s[i] === ")") {
-        const currentOperator = operatorsStack.pop();
-        const currentNumber = result;
+        currentOperator = operatorsStack.pop();
+        currentNumber = result;
 
         if (!currentOperator || currentOperator === "+") {
           result = numbersStack.pop() + currentNumber;
@@ -65,6 +68,10 @@ const calculate = function (s) {
 // const s = " 2-1 + 2 ";
 // const s = "-1 + 1";
 // const s = "(1+(4+5+2)-3)+(6+8)";
-const s = "1-(2+3)";
+// const s = "1-(2+3)";
+// const s = "    99  ";
+// const s = "-(3)";
+// const s = "-(-3)";
+const s = "(((-3)-3)))";
 
 console.log(calculate(s));
