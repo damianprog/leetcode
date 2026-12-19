@@ -7,7 +7,7 @@ const calculate = function (s) {
 
   let temp = "";
 
-  let currentOperator = null;
+  let currentOperator = "+";
   const operatorsStack = [];
   const numbersStack = [];
 
@@ -18,9 +18,9 @@ const calculate = function (s) {
       if (temp !== "") {
         const currentNumber = Number(temp);
         temp = "";
-        if (!currentOperator || currentOperator === "+") {
+        if (currentOperator === "+") {
           result += currentNumber;
-        } else if (currentOperator === "-") {
+        } else {
           result -= currentNumber;
         }
       }
@@ -29,18 +29,17 @@ const calculate = function (s) {
         currentOperator = "+";
       } else if (s[i] === "-") {
         currentOperator = "-";
-      } else if (s[i] === " ") {
       } else if (s[i] === "(") {
         numbersStack.push(result);
         operatorsStack.push(currentOperator);
-        currentOperator = null;
+        currentOperator = "+";
         result = 0;
       } else if (s[i] === ")") {
         currentOperator = operatorsStack.pop();
         const previousResult = numbersStack.pop();
-        if (!currentOperator || currentOperator === "+") {
+        if (currentOperator === "+") {
           result = previousResult + result;
-        } else if (currentOperator === "-") {
+        } else {
           result = previousResult - result;
         }
       }
@@ -50,9 +49,9 @@ const calculate = function (s) {
   if (temp !== "") {
     const currentNumber = Number(temp);
     temp = "";
-    if (!currentOperator || currentOperator === "+") {
+    if (currentOperator === "+") {
       result += currentNumber;
-    } else if (currentOperator === "-") {
+    } else {
       result -= currentNumber;
     }
   }
