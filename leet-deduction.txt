@@ -7446,7 +7446,7 @@ celem rekurencyjnego wywołania funkcji jest dostać liczbe / wynik kalkulacji w
 "1+(4+5+2)-3"
 
 
-3-
+"-(-3)"
 
 
 
