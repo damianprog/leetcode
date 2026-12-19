@@ -2,6 +2,19 @@
  * @param {string} s
  * @return {number}
  */
+
+const addOrSubtract = function (num1, num2, operator) {
+  let result = 0;
+
+  if (operator === "+") {
+    result = num1 + num2;
+  } else {
+    result = num1 - num2;
+  }
+
+  return result;
+};
+
 const calculate = function (s) {
   let result = 0;
 
@@ -18,11 +31,8 @@ const calculate = function (s) {
       if (temp !== "") {
         const currentNumber = Number(temp);
         temp = "";
-        if (currentOperator === "+") {
-          result += currentNumber;
-        } else {
-          result -= currentNumber;
-        }
+
+        result = addOrSubtract(result, currentNumber, currentOperator);
       }
 
       if (s[i] === "+") {
@@ -37,11 +47,8 @@ const calculate = function (s) {
       } else if (s[i] === ")") {
         currentOperator = operatorsStack.pop();
         const previousResult = numbersStack.pop();
-        if (currentOperator === "+") {
-          result = previousResult + result;
-        } else {
-          result = previousResult - result;
-        }
+
+        result = addOrSubtract(previousResult, result, currentOperator);
       }
     }
   }
@@ -49,11 +56,7 @@ const calculate = function (s) {
   if (temp !== "") {
     const currentNumber = Number(temp);
     temp = "";
-    if (currentOperator === "+") {
-      result += currentNumber;
-    } else {
-      result -= currentNumber;
-    }
+    result = addOrSubtract(result, currentNumber, currentOperator);
   }
 
   return result;
