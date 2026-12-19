@@ -7418,6 +7418,52 @@ i na koniec zamiast 1 - 5 robimy 1 + 5 bo operator jest undefined
 -(-3)
 
 
+celem jest przerobić obecny algorytm na wersje z rekurencją
+zająć się tym aby kalkulacje bez nawiasów działały bezproblemowo
+a nastepnie dodać logike że kiedy napotykamy otwarcie nawiasu to zawartość tego nawiasu jako string przekazujemy do rekurencyjnego wywołania tej funkcji
+
+upewnijmy sie że w obecnym algorytmie kalkulacje bez nawiasów działją
+
+kiedy napotkamy otwarcie nawiasu należy wyciąć całą jego zawartość
+
+(()())
+
+jak wewnątrz nawiasu napotkamy otwarcie nawiasu to liczymy je
+liczymy otwarcia nawiasu wewnątrz logiki wycinającej zawartość nawiasu
+
+dopiero jak napotkamy zamkniecie nawiasu i licznik bedzie === 0 to konczymy wycinanie zawartosci i mozemy wyciętą zawartość przekazac do rekurencyjnego wywołania funkcji
+
+celem rekurencyjnego wywołania funkcji jest dostać liczbe / wynik kalkulacji wszystkiego co jest wewnątrz tego nawiasu
+
+
+"(1+(4+5+2)-3)+(6+8)"
+
+
+3-(-2 - 4) = 9
+
+"(1+(4+5+2)-3)"
+
+"1+(4+5+2)-3"
+
+
+3-
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

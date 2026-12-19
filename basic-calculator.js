@@ -7,15 +7,13 @@ const calculate = function (s) {
 
   let temp = "";
 
-  const operatorsStack = [];
-  const numbersStack = [];
+  let currentOperator = null;
 
   for (let i = 0; i < s.length; i++) {
     if (s[i] >= "0" && s[i] <= "9") {
       temp += s[i];
     } else {
       if (temp !== "") {
-        const currentOperator = operatorsStack.pop();
         const currentNumber = Number(temp);
         temp = "";
         if (!currentOperator || currentOperator === "+") {
@@ -26,32 +24,47 @@ const calculate = function (s) {
       }
 
       if (s[i] === "+") {
-        operatorsStack.push("+");
+        currentOperator = "+";
       } else if (s[i] === "-") {
-        if (operatorsStack[operatorsStack.length - 1] === null) {
-          operatorsStack.pop();
-        }
-        operatorsStack.push("-");
+        currentOperator = "-";
       } else if (s[i] === " ") {
       } else if (s[i] === "(") {
-        numbersStack.push(result);
-        result = 0;
-        operatorsStack.push(null);
-      } else if (s[i] === ")") {
-        currentOperator = operatorsStack.pop();
-        currentNumber = result;
+        let j = i + 1;
 
-        if (!currentOperator || currentOperator === "+") {
-          result = numbersStack.pop() + currentNumber;
-        } else if (currentOperator === "-") {
-          result = numbersStack.pop() - currentNumber;
+        let innerParenthesesOpenedCount = 0;
+
+        while (true) {
+          if (s[j] === ")" && innerParenthesesOpenedCount === 0) {
+            const parenthesesResult = calculate(s.substring(i + 1, j));
+            if (!currentOperator || currentOperator === "+") {
+              result += parenthesesResult;
+            } else if (currentOperator === "-") {
+              result -= parenthesesResult;
+            }
+
+            i = j;
+            break;
+          } else if (s[j] === ")") {
+            innerParenthesesOpenedCount--;
+          } else if (s[j] === "(") {
+            innerParenthesesOpenedCount++;
+          }
+          j++;
         }
+      } else if (s[i] === ")") {
+        //   currentOperator = operatorsStack.pop();
+        //   currentNumber = result;
+        //   if (!currentOperator || currentOperator === "+") {
+        //     result = numbersStack.pop() + currentNumber;
+        //   } else if (currentOperator === "-") {
+        //     result = numbersStack.pop() - currentNumber;
+        //   }
+        // }
       }
     }
   }
 
   if (temp !== "") {
-    const currentOperator = operatorsStack.pop();
     const currentNumber = Number(temp);
     temp = "";
     if (!currentOperator || currentOperator === "+") {
@@ -67,11 +80,16 @@ const calculate = function (s) {
 // const s = "1 + 1";
 // const s = " 2-1 + 2 ";
 // const s = "-1 + 1";
-// const s = "(1+(4+5+2)-3)+(6+8)";
+const s = "(1+(4+5+2)-3)+(6+8)";
 // const s = "1-(2+3)";
 // const s = "    99  ";
 // const s = "-(3)";
 // const s = "-(-3)";
-const s = "(((-3)-3)))";
+// const s = "(((-3)-3)))";
+// const s = "3-(-2 - 4)";
+// const s = "-2 - 4";
+// const s = "(1+(4+5+2)-3)";
+// const s = "1+(4+5+2)-3";
+// const s = "4+5+2";
 
 console.log(calculate(s));
